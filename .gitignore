@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data & Models (managed by DVC)
+data/raw/*
+!data/raw/*.dvc
+!data/raw/.gitignore
+data/processed/
+models/
+
+# Hydra & MLflow
+outputs/
+multirun/
+mlruns/
+mlartifacts/
+mlflow.db
+
+# DVC local remote (machine-specific — never commit)
+.dvc/config.local
+
+# OS
+.DS_Store
+Thumbs.db

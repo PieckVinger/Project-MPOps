@@ -1,0 +1,5 @@
+name: naive_bayes
+type: classical
+alpha: 1.0
+fit_prior: true
+cv_folds: 5

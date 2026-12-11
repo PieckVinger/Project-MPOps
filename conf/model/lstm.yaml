@@ -1,0 +1,12 @@
+name: lstm
+type: dl
+vocab_size: 15000
+max_len: 250
+embed_dim: 128
+hidden_dim: 128
+dense_dim: 64
+dropout: 0.5
+epochs: 12
+batch_size: 64
+lr: 0.001
+patience: 3

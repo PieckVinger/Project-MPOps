@@ -7,9 +7,7 @@ venv/
 .pytest_cache/
 
 # Data & Models (managed by DVC)
-data/raw/*
-!data/raw/*.dvc
-!data/raw/.gitignore
+data/raw/*.csv
 data/processed/
 models/
 

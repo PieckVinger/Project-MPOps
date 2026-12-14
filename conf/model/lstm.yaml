@@ -5,8 +5,8 @@ max_len: 250
 embed_dim: 128
 hidden_dim: 128
 dense_dim: 64
-dropout: 0.5
-epochs: 12
+dropout: 0.3
+epochs: 15
 batch_size: 64
-lr: 0.001
+lr: 0.003
 patience: 3

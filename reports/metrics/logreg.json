@@ -1,8 +1,8 @@
 {
-  "accuracy": 0.9793,
-  "macro_f1": 0.9792,
-  "precision_macro": 0.9813,
-  "recall_macro": 0.9775,
-  "cv_accuracy_mean": 0.978,
-  "cv_accuracy_std": 0.0072
+  "accuracy": 0.9831,
+  "macro_f1": 0.9827,
+  "precision_macro": 0.9842,
+  "recall_macro": 0.9814,
+  "cv_accuracy_mean": 0.9793,
+  "cv_accuracy_std": 0.0065
 }

@@ -1,31 +1,31 @@
 {
   "best_model": "logreg",
-  "best_accuracy": 0.9793,
-  "best_macro_f1": 0.9792,
+  "best_accuracy": 0.9831,
+  "best_macro_f1": 0.9827,
   "quality_gate_threshold": 0.9,
   "quality_gate_passed": true,
-  "num_misclassified_best": 11,
+  "num_misclassified_best": 9,
   "models": [
     {
       "model": "logreg",
-      "accuracy": 0.9793,
-      "macro_f1": 0.9792,
-      "precision_macro": 0.9813,
-      "recall_macro": 0.9775
+      "accuracy": 0.9831,
+      "macro_f1": 0.9827,
+      "precision_macro": 0.9842,
+      "recall_macro": 0.9814
     },
     {
       "model": "naive_bayes",
-      "accuracy": 0.9643,
-      "macro_f1": 0.9631,
-      "precision_macro": 0.9706,
-      "recall_macro": 0.9583
+      "accuracy": 0.9737,
+      "macro_f1": 0.9729,
+      "precision_macro": 0.9775,
+      "recall_macro": 0.9695
     },
     {
       "model": "lstm",
-      "accuracy": 0.8195,
-      "macro_f1": 0.8019,
-      "precision_macro": 0.8224,
-      "recall_macro": 0.8
+      "accuracy": 0.9305,
+      "macro_f1": 0.9284,
+      "precision_macro": 0.9302,
+      "recall_macro": 0.9282
     }
   ]
 }

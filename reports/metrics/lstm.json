@@ -1,0 +1,8 @@
+{
+  "accuracy": 0.9305,
+  "macro_f1": 0.9284,
+  "precision_macro": 0.9302,
+  "recall_macro": 0.9282,
+  "best_val_accuracy": 0.9542,
+  "epochs_trained": 14.0
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "num_rows": 2126,
+  "columns": [
+    "category",
+    "text"
+  ],
+  "errors": [],
+  "label_counts": {
+    "sport": 504,
+    "business": 503,
+    "politics": 403,
+    "entertainment": 369,
+    "tech": 347
+  },
+  "input_path": "data\\raw\\bbc-text.csv"
+}

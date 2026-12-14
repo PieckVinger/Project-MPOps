@@ -1,0 +1,35 @@
+defaults:
+  - preprocessing: lemma
+  - features: tfidf
+  - model: logreg
+  - _self_
+
+seed: 42
+
+data:
+  raw_path: data/raw/bbc-text.csv
+  processed_dir: data/processed
+  text_col: text
+  label_col: category
+  test_size: 0.25
+  allowed_labels:
+    - business
+    - entertainment
+    - politics
+    - sport
+    - tech
+
+paths:
+  models_dir: models
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+  validation_report: reports/validation_report.json
+
+evaluation:
+  wordcloud_max_words: 100
+  min_accuracy_gate: 0.90
+
+mlflow:
+  tracking_uri: http://localhost:5000
+  fallback_uri: file:./mlruns
+  experiment_name: bbc-news-classification

@@ -1,0 +1,4 @@
+model,accuracy,macro_f1,precision_macro,recall_macro
+logreg,0.9831,0.9827,0.9842,0.9814
+naive_bayes,0.9737,0.9729,0.9775,0.9695
+lstm,0.9305,0.9284,0.9302,0.9282

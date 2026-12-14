@@ -1,0 +1,116 @@
+stages:
+  validate:
+    cmd: python -m bbc_mlops.validate
+    deps:
+      - src/bbc_mlops/validate.py
+      - data/raw/bbc-text.csv
+    params:
+      - conf/config.yaml:
+          - data.raw_path
+          - data.text_col
+          - data.label_col
+          - data.allowed_labels
+    outs:
+      - reports/validation_report.json:
+          cache: false
+
+  prepare:
+    cmd: python -m bbc_mlops.prepare
+    deps:
+      - src/bbc_mlops/prepare.py
+      - src/bbc_mlops/tracking.py
+      - data/raw/bbc-text.csv
+      - reports/validation_report.json
+    params:
+      - conf/config.yaml:
+          - seed
+          - defaults
+          - data.test_size
+      - conf/preprocessing/lemma.yaml:
+      - conf/preprocessing/stem.yaml:
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/prepare_config.yaml
+
+  features:
+    cmd: python -m bbc_mlops.features
+    deps:
+      - src/bbc_mlops/features.py
+      - src/bbc_mlops/tracking.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - conf/features/tfidf.yaml:
+    outs:
+      - data/processed/tfidf_vectorizer.joblib
+      - data/processed/X_train_tfidf.joblib
+      - data/processed/X_test_tfidf.joblib
+      - data/processed/y_train.joblib
+      - data/processed/y_test.joblib
+      - data/processed/features_config.yaml
+
+  train:
+    foreach:
+      - logreg
+      - naive_bayes
+      - lstm
+    do:
+      cmd: python -m bbc_mlops.train model=${item}
+      deps:
+        - src/bbc_mlops/train.py
+        - src/bbc_mlops/models_dl.py
+        - src/bbc_mlops/tracking.py
+        - data/processed/train.csv
+        - data/processed/test.csv
+        - data/processed/X_train_tfidf.joblib
+        - data/processed/X_test_tfidf.joblib
+        - data/processed/y_train.joblib
+        - data/processed/y_test.joblib
+      params:
+        - conf/config.yaml:
+            - seed
+        - conf/model/${item}.yaml:
+      outs:
+        - models/${item}
+      metrics:
+        - reports/metrics/${item}.json:
+            cache: false
+      plots:
+        - reports/figures/cm_${item}.png:
+            cache: false
+
+  evaluate:
+    cmd: python -m bbc_mlops.evaluate
+    deps:
+      - src/bbc_mlops/evaluate.py
+      - src/bbc_mlops/tracking.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/logreg
+      - models/naive_bayes
+      - models/lstm
+      - reports/metrics/logreg.json
+      - reports/metrics/naive_bayes.json
+      - reports/metrics/lstm.json
+    params:
+      - conf/config.yaml:
+          - seed
+          - evaluation
+    outs:
+      - reports/metrics/misclassified_examples.csv:
+          cache: false
+    metrics:
+      - reports/metrics/summary.json:
+          cache: false
+    plots:
+      - reports/metrics/comparison.csv:
+          cache: false
+          x: model
+          y: accuracy
+      - reports/figures/model_comparison.png:
+          cache: false
+      - reports/figures/confusion_matrices_all.png:
+          cache: false
+      - reports/figures/wordclouds_by_class.png:
+          cache: false

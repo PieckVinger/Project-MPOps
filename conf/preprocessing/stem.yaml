@@ -1,0 +1,6 @@
+name: stem
+method: stem
+lowercase: true
+remove_urls: true
+keep_negation_stopwords: true
+min_word_len: 2

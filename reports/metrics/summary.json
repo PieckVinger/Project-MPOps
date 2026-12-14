@@ -1,0 +1,31 @@
+{
+  "best_model": "logreg",
+  "best_accuracy": 0.9793,
+  "best_macro_f1": 0.9792,
+  "quality_gate_threshold": 0.9,
+  "quality_gate_passed": true,
+  "num_misclassified_best": 11,
+  "models": [
+    {
+      "model": "logreg",
+      "accuracy": 0.9793,
+      "macro_f1": 0.9792,
+      "precision_macro": 0.9813,
+      "recall_macro": 0.9775
+    },
+    {
+      "model": "naive_bayes",
+      "accuracy": 0.9643,
+      "macro_f1": 0.9631,
+      "precision_macro": 0.9706,
+      "recall_macro": 0.9583
+    },
+    {
+      "model": "lstm",
+      "accuracy": 0.8195,
+      "macro_f1": 0.8019,
+      "precision_macro": 0.8224,
+      "recall_macro": 0.8
+    }
+  ]
+}
